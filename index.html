@@ -6,25 +6,32 @@
   <title>Riyadh Air</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --purple-dark: #1a0533;
-      --purple-mid: #2d0a5e;
-      --purple-nav: #1e0b3e;
-      --purple-btn: #3d1278;
+      --purple-dark: #2d0a5e;
+      --purple-deep: #2a0a52;
+      --purple-mid: #3d1278;
+      --purple-nav: #2a0a55;
+      --purple-btn: #2d0a5e;
       --orange: #e05a00;
       --white: #ffffff;
-      --gray-bg: #f4f4f6;
+      --gray-bg: #f2f2f4;
       --text-dark: #1a1a2e;
     }
 
     body {
-      font-family: 'Inter', sans-serif;
+      font-family: 'Outfit', sans-serif;
       color: var(--text-dark);
       overflow-x: hidden;
+      background: #ffffff;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
     }
 
     /* ─── NAV ─────────────────────────────────────────────── */
@@ -32,43 +39,44 @@
       position: fixed;
       top: 0; left: 0; right: 0;
       z-index: 100;
-      background: var(--purple-nav);
+      background: linear-gradient(100deg, #2a0a55 0%, #36156a 45%, #6a5a8a 100%);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 24px;
-      height: 52px;
+      padding: 0 36px;
+      height: 72px;
     }
 
     .nav-logo {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       text-decoration: none;
     }
 
     .nav-logo svg {
-      width: 36px;
-      height: 36px;
+      width: 40px;
+      height: 40px;
     }
 
     .nav-logo-text {
       display: flex;
       flex-direction: column;
-      line-height: 1.1;
+      line-height: 1.15;
     }
 
     .nav-logo-text .en {
       color: white;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 2px;
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 3px;
       text-transform: uppercase;
     }
 
     .nav-logo-text .ar {
-      color: rgba(255,255,255,0.7);
-      font-size: 9px;
+      color: rgba(255,255,255,0.75);
+      font-size: 10px;
+      letter-spacing: 1px;
     }
 
     .nav-links {
@@ -79,96 +87,115 @@
     }
 
     .nav-links a {
-      color: rgba(255,255,255,0.9);
+      color: rgba(255,255,255,0.85);
       text-decoration: none;
-      font-size: 12.5px;
-      font-weight: 400;
-      padding: 0 12px;
-      height: 52px;
+      font-size: 14px;
+      font-weight: 300;
+      padding: 0 16px;
+      height: 72px;
       display: flex;
       align-items: center;
       transition: color 0.2s;
     }
 
     .nav-links a:hover { color: white; }
+    .nav-links a.active { color: white; font-weight: 500; }
 
     .nav-actions {
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 14px;
     }
 
-    .nav-actions button {
+    .nav-actions .icon-btn {
       background: none;
       border: none;
       color: white;
       cursor: pointer;
-      width: 36px;
-      height: 36px;
+      width: 24px;
+      height: 24px;
       display: flex;
       align-items: center;
       justify-content: center;
-      border-radius: 50%;
-      transition: background 0.2s;
+      transition: opacity 0.2s;
     }
 
-    .nav-actions button:hover { background: rgba(255,255,255,0.1); }
+    .nav-actions .icon-btn:hover { opacity: 0.7; }
+    .nav-actions .icon-btn svg { width: 20px; height: 20px; }
 
-    .nav-actions svg { width: 18px; height: 18px; }
+    .nav-menu-pill {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 30px;
+      padding: 7px 16px 7px 8px;
+      cursor: pointer;
+      margin-left: 4px;
+    }
+
+    .nav-menu-pill .avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+    }
+
+    .nav-menu-pill .avatar svg { width: 17px; height: 17px; }
+    .nav-menu-pill .burger { color: white; display: flex; }
+    .nav-menu-pill .burger svg { width: 18px; height: 18px; }
 
     /* ─── HERO SEARCH BAR ─────────────────────────────────── */
     .hero-search-wrapper {
       position: absolute;
-      top: 52px;
+      top: 96px;
       left: 0; right: 0;
       z-index: 90;
       display: flex;
       justify-content: center;
-      padding: 12px 24px;
-      background: rgba(255,255,255,0.97);
-      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+      padding: 0 24px;
     }
 
     .search-bar {
       display: flex;
       align-items: center;
       background: white;
-      border: 1px solid #e0e0e0;
-      border-radius: 8px;
-      padding: 0 4px 0 0;
+      border-radius: 50px;
+      padding: 12px 12px 12px 36px;
       gap: 0;
-      min-width: 680px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      width: 100%;
+      max-width: 940px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.12);
     }
 
     .search-field {
       display: flex;
       flex-direction: column;
-      padding: 10px 16px;
-      min-width: 120px;
+      padding: 4px 20px;
       flex: 1;
-      border-right: 1px solid #e8e8e8;
+      cursor: pointer;
     }
 
-    .search-field:last-of-type { border-right: none; }
-
     .search-field label {
-      font-size: 10px;
-      color: #888;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      margin-bottom: 2px;
+      font-size: 11px;
+      color: #9a9aa5;
+      font-weight: 400;
+      margin-bottom: 3px;
     }
 
     .search-field .val {
-      font-size: 13px;
+      font-size: 15px;
       font-weight: 600;
       color: #1a1a2e;
     }
 
     .search-field .val.placeholder {
-      color: #bbb;
+      color: #b8b8c0;
       font-weight: 400;
     }
 
@@ -176,43 +203,45 @@
       background: none;
       border: none;
       cursor: pointer;
-      padding: 4px;
-      color: #666;
+      padding: 4px 8px;
+      color: #4a4a5a;
       display: flex;
       align-items: center;
     }
 
-    .swap-btn svg { width: 20px; height: 20px; }
+    .swap-btn svg { width: 22px; height: 22px; }
 
     .search-submit {
-      background: var(--purple-dark);
+      background: #e8e8ec;
       border: none;
       cursor: pointer;
-      width: 40px;
-      height: 40px;
-      border-radius: 6px;
-      margin: 4px;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      transition: background 0.2s;
     }
 
-    .search-submit svg { width: 18px; height: 18px; color: white; }
+    .search-submit:hover { background: #ddddE2; }
+    .search-submit svg { width: 20px; height: 20px; color: #4a4a5a; }
 
     /* ─── VIDEO SECTION ───────────────────────────────────── */
     .video-section {
-      margin-top: 112px;
-      background: #0d0020;
-      height: 360px;
+      margin-top: 200px;
+      background: #2d0a5e;
+      height: 460px;
       display: flex;
       align-items: center;
       justify-content: center;
       position: relative;
       overflow: hidden;
-      margin-left: 40px;
-      margin-right: 40px;
-      border-radius: 12px;
+      max-width: 1200px;
+      margin-left: auto;
+      margin-right: auto;
+      border-radius: 16px;
     }
 
     .video-logo {
@@ -222,38 +251,42 @@
       gap: 0;
     }
 
-    .video-logo svg {
-      width: 120px;
-      height: 120px;
-      opacity: 0.9;
+    .video-hero-text {
+      color: white;
+      font-size: 80px;
+      font-weight: 300;
+      letter-spacing: 1px;
+      text-align: center;
     }
 
     .video-controls {
       position: absolute;
-      bottom: 16px;
-      right: 20px;
+      bottom: 24px;
+      right: 28px;
       display: flex;
-      gap: 8px;
+      gap: 16px;
     }
 
     .video-controls button {
-      background: rgba(255,255,255,0.15);
+      background: none;
       border: none;
       cursor: pointer;
-      width: 32px;
-      height: 32px;
-      border-radius: 4px;
+      width: 28px;
+      height: 28px;
       display: flex;
       align-items: center;
       justify-content: center;
-      color: white;
+      color: rgba(255,255,255,0.85);
     }
 
-    .video-controls svg { width: 16px; height: 16px; }
+    .video-controls button:hover { color: white; }
+    .video-controls svg { width: 22px; height: 22px; }
 
     /* ─── COMFORT SECTION ─────────────────────────────────── */
     .comfort-section {
-      padding: 64px 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 72px 0 56px;
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
@@ -262,29 +295,29 @@
     }
 
     .comfort-text h2 {
-      font-size: 38px;
-      font-weight: 600;
+      font-size: 44px;
+      font-weight: 400;
       color: var(--text-dark);
-      line-height: 1.2;
-      max-width: 500px;
-      margin-bottom: 16px;
+      line-height: 1.15;
+      margin-bottom: 18px;
     }
 
     .comfort-text p {
-      font-size: 14px;
+      font-size: 15px;
       color: #555;
-      max-width: 520px;
+      max-width: 720px;
       line-height: 1.6;
+      font-weight: 300;
     }
 
     .btn-primary {
       background: var(--purple-dark);
       color: white;
       border: none;
-      padding: 12px 28px;
-      border-radius: 6px;
-      font-size: 13px;
-      font-weight: 500;
+      padding: 14px 34px;
+      border-radius: 30px;
+      font-size: 14px;
+      font-weight: 400;
       cursor: pointer;
       text-decoration: none;
       display: inline-block;
@@ -298,10 +331,10 @@
       background: transparent;
       color: var(--purple-dark);
       border: 1.5px solid var(--purple-dark);
-      padding: 11px 28px;
-      border-radius: 6px;
-      font-size: 13px;
-      font-weight: 500;
+      padding: 13px 34px;
+      border-radius: 30px;
+      font-size: 14px;
+      font-weight: 400;
       cursor: pointer;
       text-decoration: none;
       display: inline-block;
@@ -312,13 +345,15 @@
 
     /* ─── JOURNEY SECTION ─────────────────────────────────── */
     .journey-section {
-      padding: 48px 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 48px 0;
       background: white;
     }
 
     .section-label {
       font-size: 11px;
-      font-weight: 600;
+      font-weight: 500;
       letter-spacing: 1.5px;
       text-transform: uppercase;
       color: #888;
@@ -326,16 +361,17 @@
     }
 
     .section-title {
-      font-size: 28px;
-      font-weight: 600;
+      font-size: 34px;
+      font-weight: 400;
       color: var(--text-dark);
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
     .section-subtitle {
-      font-size: 13.5px;
+      font-size: 15px;
       color: #666;
       margin-bottom: 32px;
+      font-weight: 300;
     }
 
     .dest-carousel-wrapper {
@@ -1178,7 +1214,7 @@
     <li><a href="#">Plan &amp; book</a></li>
     <li><a href="#">Manage</a></li>
     <li><a href="#">Experience</a></li>
-    <li><a href="#">Discover Riyadh</a></li>
+    <li><a href="#" class="active">Discover Riyadh</a></li>
     <li><a href="#">Sfeer</a></li>
     <li><a href="#">About us</a></li>
     <li><a href="#">Help</a></li>
@@ -1186,29 +1222,30 @@
 
   <div class="nav-actions">
     <!-- Globe -->
-    <button aria-label="Language">
+    <button class="icon-btn" aria-label="Language">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="12" cy="12" r="9"/><path d="M12 3 C9 6 7 9 7 12 C7 15 9 18 12 21"/><path d="M12 3 C15 6 17 9 17 12 C17 15 15 18 12 21"/><line x1="3" y1="12" x2="21" y2="12"/>
       </svg>
     </button>
     <!-- Cart -->
-    <button aria-label="Cart">
+    <button class="icon-btn" aria-label="Cart">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
         <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/>
       </svg>
     </button>
-    <!-- Profile -->
-    <button aria-label="Profile">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/>
-      </svg>
-    </button>
-    <!-- Menu -->
-    <button aria-label="Menu">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
-        <line x1="3" y1="8" x2="21" y2="8"/><line x1="3" y1="16" x2="21" y2="16"/>
-      </svg>
-    </button>
+    <!-- Profile + Menu pill -->
+    <div class="nav-menu-pill" aria-label="Menu">
+      <span class="avatar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/>
+        </svg>
+      </span>
+      <span class="burger">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+          <line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="13" x2="21" y2="13"/><line x1="3" y1="19" x2="21" y2="19"/>
+        </svg>
+      </span>
+    </div>
   </div>
 </nav>
 
@@ -1222,7 +1259,7 @@
 
     <button class="swap-btn" aria-label="Swap">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M7 16V4m0 0L3 8m4-4l4 4M17 8v12m0 0l4-4m-4 4l-4-4"/>
+        <path d="M3 8h15m0 0l-4-4m4 4l-4 4M21 16H6m0 0l4-4m-4 4l4 4"/>
       </svg>
     </button>
 
@@ -1256,24 +1293,17 @@
 
 <!-- ════════════════════════════════════ VIDEO HERO ══════════════════════════════════ -->
 <div class="video-section">
-  <!-- Big logo in the dark area -->
-  <div class="video-logo">
-    <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <circle cx="60" cy="60" r="56" stroke="rgba(255,255,255,0.2)" stroke-width="2"/>
-      <circle cx="60" cy="60" r="46" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
-      <path d="M40 32 C40 32 56 28 64 36 C72 44 64 56 56 56 L64 88 L57 88 L47 56 L44 56 L44 88 L40 88 Z M44 36 L44 52 L56 52 C61 52 65 48.5 65 44 C65 39.5 61 36 56 36 Z" fill="white" opacity="0.85"/>
-    </svg>
-  </div>
+  <div class="video-hero-text">Fly the New Era</div>
 
   <div class="video-controls">
     <button aria-label="Pause">
-      <svg viewBox="0 0 24 24" fill="white">
-        <rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+        <line x1="8" y1="5" x2="8" y2="19"/><line x1="16" y1="5" x2="16" y2="19"/>
       </svg>
     </button>
     <button aria-label="Mute">
-      <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round">
-        <polygon points="11,5 6,9 2,9 2,15 6,15 11,19"/><path d="M23 9l-6 6M17 9l6 6" opacity="0.7"/>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="11,5 6,9 2,9 2,15 6,15 11,19"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>
       </svg>
     </button>
   </div>
